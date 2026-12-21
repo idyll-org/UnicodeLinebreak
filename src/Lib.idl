@@ -1,0 +1,23 @@
+-- UnicodeLinebreak: where a line of text may be broken, by the Line Breaking
+-- Algorithm of Unicode Standard Annex #14.
+--
+-- A port of Rust's `unicode-linebreak` crate, version 0.1.5, covering Unicode
+-- 15.0.0. The tables are generated from the crate by `scripts/generate.sh`,
+-- and the tests hold this port to the crate's answers.
+--
+--   use UnicodeLinebreak (linebreaks)
+--
+--   linebreaks "Hello world!"  -- #[(6, Allowed), (12, Mandatory)]
+
+@pub
+use UnicodeLinebreak.Break (BreakClass, BreakOpportunity, breakProperty, linebreaks, splitAtSafe)
+
+@pub
+use UnicodeLinebreak.Break.BreakOpportunity.*
+
+use UnicodeLinebreak.Tables as T
+
+-- The version of Unicode the tables follow, as `(major, minor, update)`.
+@pub
+unicodeVersion : (Int, Int, Int)
+unicodeVersion = T.unicodeVersion
