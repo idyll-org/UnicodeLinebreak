@@ -27,7 +27,7 @@ UnicodeLinebreak = { git = "https://github.com/idyll-org/UnicodeLinebreak", bran
 
 ## Use
 
-```
+```idris
 use UnicodeLinebreak (linebreaks, breakProperty, BreakClass, BreakOpportunity)
 use Std.Collections.Vector (Vector)
 
