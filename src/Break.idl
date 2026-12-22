@@ -21,91 +21,91 @@ use UnicodeLinebreak.Lookup (classOf, transition, isSafePair)
 data BreakClass
   = Mandatory -- Causes a line break after it.
   -- Causes a line break after it, except between CR and LF.
-    | CarriageReturn
+  | CarriageReturn
   -- Causes a line break after it.
-    | LineFeed
+  | LineFeed
   -- Prohibits a line break between it and the character before.
-    | CombiningMark
+  | CombiningMark
   -- Causes a line break after it.
-    | NextLine
+  | NextLine
   -- Does not occur in well-formed text.
-    | Surrogate
+  | Surrogate
   -- Prohibits line breaks before and after it.
-    | WordJoiner
+  | WordJoiner
   -- Provides a break opportunity.
-    | ZeroWidthSpace
+  | ZeroWidthSpace
   -- Prohibits line breaks before and after it.
-    | NonBreakingGlue
+  | NonBreakingGlue
   -- Enables indirect line breaks.
-    | Space
+  | Space
   -- Prohibits line breaks within joiner sequences.
-    | ZeroWidthJoiner
+  | ZeroWidthJoiner
   -- Provides a line break opportunity before and after it.
-    | BeforeAndAfter
+  | BeforeAndAfter
   -- Generally provides a line break opportunity after it.
-    | After
+  | After
   -- Generally provides a line break opportunity before it.
-    | Before
+  | Before
   -- Provides a line break opportunity after it, except in numeric context.
-    | Hyphen
+  | Hyphen
   -- Provides a line break opportunity contingent on more information.
-    | Contingent
+  | Contingent
   -- Prohibits line breaks before it.
-    | ClosePunctuation
+  | ClosePunctuation
   -- Prohibits line breaks before it.
-    | CloseParenthesis
+  | CloseParenthesis
   -- Prohibits line breaks before it.
-    | Exclamation
+  | Exclamation
   -- Allows only indirect line breaks between pairs.
-    | Inseparable
+  | Inseparable
   -- Allows only indirect line breaks before it.
-    | NonStarter
+  | NonStarter
   -- Prohibits line breaks after it.
-    | OpenPunctuation
+  | OpenPunctuation
   -- Acts as both opening and closing.
-    | Quotation
+  | Quotation
   -- Prevents breaks after any and before numeric.
-    | InfixSeparator
+  | InfixSeparator
   -- Forms numeric expressions for line breaking purposes.
-    | Numeric
+  | Numeric
   -- Does not break following a numeric expression.
-    | Postfix
+  | Postfix
   -- Does not break in front of a numeric expression.
-    | Prefix
+  | Prefix
   -- Prevents a break before it, and allows one after.
-    | Symbol
+  | Symbol
   -- Acts like Alphabetic when the resolved East Asian width is narrow;
   -- otherwise like Ideographic.
-    | Ambiguous
+  | Ambiguous
   -- Alphabetic characters, and symbols used with them.
-    | Alphabetic
+  | Alphabetic
   -- Treated as NonStarter or Ideographic for strict or normal breaking.
-    | ConditionalJapaneseStarter
+  | ConditionalJapaneseStarter
   -- Does not break from a following emoji modifier.
-    | EmojiBase
+  | EmojiBase
   -- Does not break from a preceding emoji base.
-    | EmojiModifier
+  | EmojiModifier
   -- Forms Korean syllable blocks.
-    | HangulLvSyllable
+  | HangulLvSyllable
   -- Forms Korean syllable blocks.
-    | HangulLvtSyllable
+  | HangulLvtSyllable
   -- Does not break around a following hyphen; otherwise alphabetic.
-    | HebrewLetter
+  | HebrewLetter
   -- Breaks before or after it, except in some numeric context.
-    | Ideographic
+  | Ideographic
   -- Forms Korean syllable blocks.
-    | HangulLJamo
+  | HangulLJamo
   -- Forms Korean syllable blocks.
-    | HangulVJamo
+  | HangulVJamo
   -- Forms Korean syllable blocks.
-    | HangulTJamo
+  | HangulTJamo
   -- Keeps pairs together; breaks before and after other classes.
-    | RegionalIndicator
+  | RegionalIndicator
   -- Provides a line break opportunity that depends on language-specific
   -- analysis.
-    | ComplexContext
+  | ComplexContext
   -- Unknown line breaking behaviour, or unassigned.
-    | Unknown
+  | Unknown
 
 -- The classes in the order `Tables.idl` numbers them.
 allClasses : Array BreakClass
@@ -168,7 +168,7 @@ breakProperty cp = arrayGetOr BreakClass.Unknown allClasses (classOf cp)
 data BreakOpportunity
   = Mandatory -- A line must break here.
   -- A line may end here.
-    | Allowed
+  | Allowed
 
 -- The class numbers the driver needs.
 zwjClass : Int
