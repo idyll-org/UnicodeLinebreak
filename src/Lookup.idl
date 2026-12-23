@@ -22,10 +22,10 @@ codePoint s i = pair s i * 4096 + pair s (i + 2)
 -- Where the record holding `cp` starts, or `0 - 1` when none does.
 @terminating
 searchFrom : Int -> Int -> Int -> Int
-searchFrom cp lo hi =
-  if lo >= hi
-    then 0 - 1
-    else let
+searchFrom cp lo hi
+  | lo >= hi = 0 - 1
+  | otherwise =
+    let
       mid = (lo + hi) / 2
     in let
       at = mid * 9

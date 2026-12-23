@@ -182,7 +182,11 @@ sot = 44
 
 -- 128, 2048, 65536 are 0x80, 0x800, 0x10000.
 utf8Len : Int -> Int
-utf8Len cp = if cp < 128 then 1 else if cp < 2048 then 2 else if cp < 65536 then 3 else 4
+utf8Len cp
+  | cp < 128 = 1
+  | cp < 2048 = 2
+  | cp < 65536 = 3
+  | otherwise = 4
 
 codeAt : Array Char -> Int -> Int
 codeAt chars i = charCode (arrayGetOr ' ' chars i)
@@ -230,19 +234,18 @@ linebreaks s = scan (stringToChars s) 0 0 sot False V.empty
 
 @terminating
 offsetsFrom : Array Char -> Int -> Int -> Vector Int -> Vector Int
-offsetsFrom chars i at acc =
-  if i >= arrayLen chars
-    then acc
-    else offsetsFrom chars (i + 1) (at + utf8Len (codeAt chars i)) (V.pushBack acc at)
+offsetsFrom chars i at acc
+  | i >= arrayLen chars = acc
+  | otherwise = offsetsFrom chars (i + 1) (at + utf8Len (codeAt chars i)) (V.pushBack acc at)
 
 -- From the last pair of characters back, the first that is safe to resume
 -- from; then where the character before it starts.
 @terminating
 safeFrom : Array Char -> Vector Int -> Int -> Int
-safeFrom chars offsets k =
-  if k < 0
-    then 0
-    else let
+safeFrom chars offsets k
+  | k < 0 = 0
+  | otherwise =
+    let
       a = classOf (codeAt chars k)
     in let
       b = classOf (codeAt chars (k + 1))

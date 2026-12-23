@@ -27,10 +27,10 @@ check
    : Int
   -> Vector (String, (Vector Int, Int), (Vector Int, Int))
   -> Vector (String, (Vector Int, Int), (Vector Int, Int))
-check at bad =
-  if at >= stringByteLength cases
-    then bad
-    else let
+check at bad
+  | at >= stringByteLength cases = bad
+  | otherwise =
+    let
       len = field at
     in let
       s = stringSlice cases (at + 3) (at + 3 + len)
@@ -53,12 +53,10 @@ check at bad =
 -- How many strings the cases hold.
 @terminating
 countFrom : Int -> Int -> Int
-countFrom at k =
-  if at >= stringByteLength cases
-    then k
-    else let
-      len = field at
-    in let n = field (at + 3 + len) in countFrom (at + 9 + len + 3 * n) (k + 1)
+countFrom at k
+  | at >= stringByteLength cases = k
+  | otherwise =
+    let len = field at in let n = field (at + 3 + len) in countFrom (at + 9 + len + 3 * n) (k + 1)
 
 @test
 breaksMatchTheCrate : () -> () ! Test
