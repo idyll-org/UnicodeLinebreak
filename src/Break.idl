@@ -205,19 +205,12 @@ scan
 scan chars i at state afterZwj out =
   let
     done = i >= arrayLen chars
-  in let
     cp = if done then 0 else codeAt chars i
-  in let
     cls = if done then eot else classOf cp
-  in let
     val = transition state cls
-  in let
     mandatory = bitAnd val 64 != 0
-  in let
     isBreak = bitAnd val 128 != 0 and (not afterZwj or mandatory)
-  in let
     kind = if mandatory then BreakOpportunity.Mandatory else BreakOpportunity.Allowed
-  in let
     out2 = if isBreak then V.pushBack out (at, kind) else out
   in if done
     then out2
@@ -247,7 +240,6 @@ safeFrom chars offsets k
   | otherwise =
     let
       a = classOf (codeAt chars k)
-    in let
       b = classOf (codeAt chars (k + 1))
     in if isSafePair a b
       then (if k > 0 then V.getOr 0 offsets (k - 1) else 0)
@@ -261,6 +253,5 @@ splitAtSafe : String -> (String, String)
 splitAtSafe s =
   let
     chars = stringToChars s
-  in let
     at = safeFrom chars (offsetsFrom chars 0 0 V.empty) (arrayLen chars - 2)
   in (stringSlice s 0 at, stringSlice s at (stringByteLength s))

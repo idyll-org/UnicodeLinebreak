@@ -32,19 +32,12 @@ check at bad
   | otherwise =
     let
       len = field at
-    in let
       s = stringSlice cases (at + 3) (at + 3 + len)
-    in let
       n = field (at + 3 + len)
-    in let
       first = at + 6 + len
-    in let
       breaks = V.map (\k -> field (first + 3 * k)) (V.range 0 n)
-    in let
       safe = field (first + 3 * n)
-    in let
       expected = (breaks, safe)
-    in let
       got = (V.map encode (linebreaks s), stringByteLength (fst (splitAtSafe s)))
     in check (first + 3 * n + 3) (if got == expected
       then bad
@@ -56,7 +49,10 @@ countFrom : Int -> Int -> Int
 countFrom at k
   | at >= stringByteLength cases = k
   | otherwise =
-    let len = field at in let n = field (at + 3 + len) in countFrom (at + 9 + len + 3 * n) (k + 1)
+    let
+      len = field at
+      n = field (at + 3 + len)
+    in countFrom (at + 9 + len + 3 * n) (k + 1)
 
 @test
 breaksMatchTheCrate : () -> () ! Test
@@ -77,24 +73,17 @@ examples u =
         (5, Mandatory),
         (6, Mandatory)
       ]) "the crate's example"
-  in let
     b = assertEq (breakProperty 11507) BreakClass.Alphabetic "a property (U+2CF3)"
-  in let
     c = assertEq (breakProperty 10) BreakClass.LineFeed "line feed"
-  in let
     d = assertEq (breakProperty 56192) BreakClass.Surrogate "a surrogate (U+DB80)"
-  in let
     e = assertEq (breakProperty 917999) BreakClass.CombiningMark "a variation selector (U+E01EF)"
-  in let
     f = assertEq (breakProperty 1114111) BreakClass.Unknown "unassigned (U+10FFFF)"
-  in let
     g = assertEq (linebreaks "") V.empty "the empty string has no breaks, not even at its end"
-  in let -- The crate's example: breaking the safe part finds the same breaks.
+    -- The crate's example: breaking the safe part finds the same breaks.
     s = "Not allowed to break within em dashes: — —"
   in case splitAtSafe s of
     (prev, safe) ->
       let
         n = stringByteLength prev
-      in let
         shifted = V.filter (\b -> fst b >= 0) (V.map (\b -> (fst b - n, snd b)) (linebreaks s))
       in assertEq (linebreaks safe) shifted "a safe split"

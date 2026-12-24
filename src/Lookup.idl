@@ -27,7 +27,6 @@ searchFrom cp lo hi
   | otherwise =
     let
       mid = (lo + hi) / 2
-    in let
       at = mid * 9
     in if cp < codePoint classes at
       then searchFrom cp lo mid
