@@ -25,9 +25,8 @@ searchFrom : Int -> Int -> Int -> Int
 searchFrom cp lo hi
   | lo >= hi = 0 - 1
   | otherwise =
-    let
-      mid = (lo + hi) / 2
-      at = mid * 9
+    let mid = (lo + hi) / 2
+        at = mid * 9
     in if cp < codePoint classes at
       then searchFrom cp lo mid
       else if cp > codePoint classes (at + 4) then searchFrom cp (mid + 1) hi else at
@@ -40,8 +39,7 @@ unknown = 42
 @pub(pkg)
 classOf : Int -> Int
 classOf cp =
-  let
-    at = searchFrom cp 0 (stringByteLength classes / 9)
+  let at = searchFrom cp 0 (stringByteLength classes / 9)
   in if at < 0 then unknown else digit classes (at + 8)
 
 -- How many entries a row of the pair table has.
