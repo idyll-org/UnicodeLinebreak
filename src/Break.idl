@@ -203,15 +203,14 @@ scan
   -> Vector (Int, BreakOpportunity)
   -> Vector (Int, BreakOpportunity)
 scan chars i at state afterZwj out =
-  let
-    done = i >= arrayLen chars
-    cp = if done then 0 else codeAt chars i
-    cls = if done then eot else classOf cp
-    val = transition state cls
-    mandatory = bitAnd val 64 != 0
-    isBreak = bitAnd val 128 != 0 and (not afterZwj or mandatory)
-    kind = if mandatory then BreakOpportunity.Mandatory else BreakOpportunity.Allowed
-    out2 = if isBreak then V.pushBack out (at, kind) else out
+  let done = i >= arrayLen chars
+      cp = if done then 0 else codeAt chars i
+      cls = if done then eot else classOf cp
+      val = transition state cls
+      mandatory = bitAnd val 64 != 0
+      isBreak = bitAnd val 128 != 0 and (not afterZwj or mandatory)
+      kind = if mandatory then BreakOpportunity.Mandatory else BreakOpportunity.Allowed
+      out2 = if isBreak then V.pushBack out (at, kind) else out
   in if done
     then out2
     else scan chars (i + 1) (at + utf8Len cp) (bitAnd val 63) (cls == zwjClass) out2
@@ -238,9 +237,8 @@ safeFrom : Array Char -> Vector Int -> Int -> Int
 safeFrom chars offsets k
   | k < 0 = 0
   | otherwise =
-    let
-      a = classOf (codeAt chars k)
-      b = classOf (codeAt chars (k + 1))
+    let a = classOf (codeAt chars k)
+        b = classOf (codeAt chars (k + 1))
     in if isSafePair a b
       then (if k > 0 then V.getOr 0 offsets (k - 1) else 0)
       else safeFrom chars offsets (k - 1)
@@ -251,7 +249,6 @@ safeFrom chars offsets k
 @pub
 splitAtSafe : String -> (String, String)
 splitAtSafe s =
-  let
-    chars = stringToChars s
-    at = safeFrom chars (offsetsFrom chars 0 0 V.empty) (arrayLen chars - 2)
+  let chars = stringToChars s
+      at = safeFrom chars (offsetsFrom chars 0 0 V.empty) (arrayLen chars - 2)
   in (stringSlice s 0 at, stringSlice s at (stringByteLength s))
