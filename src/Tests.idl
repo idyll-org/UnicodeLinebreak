@@ -37,7 +37,7 @@ check at bad
         breaks = V.map (\k -> field (first + 3 * k)) (V.range 0 n)
         safe = field (first + 3 * n)
         expected = (breaks, safe)
-        got = (V.map encode (linebreaks s), stringByteLength (fst (splitAtSafe s)))
+        got = (V.map encode (linebreaks s), s |> splitAtSafe |> fst |> stringByteLength)
     in check (first + 3 * n + 3) (if got == expected
       then bad
       else V.pushBack bad (s, expected, got))
@@ -81,5 +81,6 @@ examples u =
   in case splitAtSafe s of
     (prev, safe) ->
       let n = stringByteLength prev
-          shifted = V.filter (\b -> fst b >= 0) (V.map (\b -> (fst b - n, snd b)) (linebreaks s))
+          shifted =
+            s |> linebreaks |> V.map (\b -> (fst b - n, snd b)) |> V.filter (\b -> fst b >= 0)
       in assertEq (linebreaks safe) shifted "a safe split"
