@@ -9,11 +9,9 @@
 --
 --   linebreaks "Hello world!"  -- #[(6, Allowed), (12, Mandatory)]
 
-@pub
-use UnicodeLinebreak.Break (BreakClass, BreakOpportunity, breakProperty, linebreaks, splitAtSafe)
+@pub use UnicodeLinebreak.Break (BreakClass, BreakOpportunity, breakProperty, linebreaks, splitAtSafe)
 
-@pub
-use UnicodeLinebreak.Break.BreakOpportunity.*
+@pub use UnicodeLinebreak.Break.BreakOpportunity.*
 
 use UnicodeLinebreak.Tables as T
 
