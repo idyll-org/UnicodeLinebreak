@@ -1,6 +1,7 @@
 -- The port against the crate: every string in `Cases.idl`, whose expected
 -- break opportunities came from calling the crate itself, plus a few examples.
 
+use Std.String as S
 use Std.Test (assertEq)
 use Std.Collections.Vector as V
 use Std.Collections.Vector (Vector)
@@ -10,7 +11,7 @@ use UnicodeLinebreak.Break (BreakClass, BreakOpportunity, breakProperty, linebre
 use UnicodeLinebreak.Break.BreakOpportunity.*
 
 digit : Int -> Int
-digit i = stringByteAt cases i - 48
+digit i = S.byteOrStop cases i - 48
 
 field : Int -> Int
 field i = (digit i * 64 + digit (i + 1)) * 64 + digit (i + 2)
@@ -28,16 +29,16 @@ check
   -> Vector (String, (Vector Int, Int), (Vector Int, Int))
   -> Vector (String, (Vector Int, Int), (Vector Int, Int))
 check at bad
-  | at >= stringByteLength cases = bad
+  | at >= S.byteLength cases = bad
   | otherwise =
     let len = field at
-        s = stringSlice cases (at + 3) (at + 3 + len)
+        s = S.slice cases (at + 3) (at + 3 + len)
         n = field (at + 3 + len)
         first = at + 6 + len
         breaks = V.map (\k -> field (first + 3 * k)) (V.range 0 n)
         safe = field (first + 3 * n)
         expected = (breaks, safe)
-        got = (V.map encode (linebreaks s), s |> splitAtSafe |> fst |> stringByteLength)
+        got = (V.map encode (linebreaks s), s |> splitAtSafe |> fst |> S.byteLength)
     in check (first + 3 * n + 3) (if got == expected
       then bad
       else V.pushBack bad (s, expected, got))
@@ -46,7 +47,7 @@ check at bad
 @terminating
 countFrom : Int -> Int -> Int
 countFrom at k
-  | at >= stringByteLength cases = k
+  | at >= S.byteLength cases = k
   | otherwise =
     let len = field at
         n = field (at + 3 + len)
@@ -80,7 +81,7 @@ examples u =
       s = "Not allowed to break within em dashes: — —"
   in case splitAtSafe s of
     (prev, safe) ->
-      let n = stringByteLength prev
+      let n = S.byteLength prev
           shifted =
             s |> linebreaks |> V.map (\b -> (fst b - n, snd b)) |> V.filter (\b -> fst b >= 0)
       in assertEq (linebreaks safe) shifted "a safe split"
