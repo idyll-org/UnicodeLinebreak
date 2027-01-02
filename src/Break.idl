@@ -9,6 +9,9 @@
 -- Copyright Axel Forsman, and the Idyll port's authors. Licensed under the
 -- Apache License, Version 2.0: see LICENSE and COPYRIGHT.
 
+use Std.Char as C
+use Std.String as S
+use Std.Collections.Array as Array
 use Std.Collections.Vector as V
 use Std.Collections.Vector (Vector)
 use Std.Num.Bits (bitAnd)
@@ -160,7 +163,7 @@ allClasses =
 -- number, surrogates included.
 @pub
 breakProperty : Int -> BreakClass
-breakProperty cp = arrayGetOr BreakClass.Unknown allClasses (classOf cp)
+breakProperty cp = Array.getOr BreakClass.Unknown allClasses (classOf cp)
 
 -- What kind of break opportunity `linebreaks` found.
 @pub
@@ -189,7 +192,7 @@ utf8Len cp
   | otherwise = 4
 
 codeAt : Array Char -> Int -> Int
-codeAt chars i = charCode (arrayGetOr ' ' chars i)
+codeAt chars i = C.code (Array.getOr ' ' chars i)
 
 -- One step: the entry for `state` meeting `cls`, what it says about the break
 -- before, and the next state.
@@ -203,7 +206,7 @@ scan
   -> Vector (Int, BreakOpportunity)
   -> Vector (Int, BreakOpportunity)
 scan chars i at state afterZwj out =
-  let done = i >= arrayLen chars
+  let done = i >= Array.length chars
       cp = if done then 0 else codeAt chars i
       cls = if done then eot else classOf cp
       val = transition state cls
@@ -222,12 +225,12 @@ scan chars i at state afterZwj out =
 --   linebreaks "a b \nc"  -- #[(2, Allowed), (5, Mandatory), (6, Mandatory)]
 @pub
 linebreaks : String -> Vector (Int, BreakOpportunity)
-linebreaks s = scan (stringToChars s) 0 0 sot False V.empty
+linebreaks s = scan (S.toCharArray s) 0 0 sot False V.empty
 
 @terminating
 offsetsFrom : Array Char -> Int -> Int -> Vector Int -> Vector Int
 offsetsFrom chars i at acc
-  | i >= arrayLen chars = acc
+  | i >= Array.length chars = acc
   | otherwise = offsetsFrom chars (i + 1) (at + utf8Len (codeAt chars i)) (V.pushBack acc at)
 
 -- From the last pair of characters back, the first that is safe to resume
@@ -249,6 +252,6 @@ safeFrom chars offsets k
 @pub
 splitAtSafe : String -> (String, String)
 splitAtSafe s =
-  let chars = stringToChars s
-      at = safeFrom chars (offsetsFrom chars 0 0 V.empty) (arrayLen chars - 2)
-  in (stringSlice s 0 at, stringSlice s at (stringByteLength s))
+  let chars = S.toCharArray s
+      at = safeFrom chars (offsetsFrom chars 0 0 V.empty) (Array.length chars - 2)
+  in (S.slice s 0 at, S.slice s at (S.byteLength s))
